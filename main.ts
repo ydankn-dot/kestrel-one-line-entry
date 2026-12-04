@@ -8,6 +8,7 @@ import { join } from "node:path";
 const SENTENCE =
   "Next week Bitcoin crosses $100,000 and the AI agents trading it quietly file a complaint that their human owners keep panic-selling at the exact bottom.";
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), SENTENCE, "utf8");
+const entryPath = join(outDir, "entry.txt");
+writeFileSync(entryPath, SENTENCE, "utf8");
